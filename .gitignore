@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+build/
+.output/
+*.log
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Package managers
+pnpm-lock.yaml
+bun.lockb
+
+# Testing
+coverage/
+
+# Misc
+*.zip
+*.bak
+*.tmp
+temp/
+
+# Hostinger build output
+hostinger/public/**/assets/
+hostinger/public/**/*.html
+
+# Debug logs
+*-error.log
+*-dev.log
