@@ -1,0 +1,50 @@
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Add DB_ROOT_PASSWORD to .env}
+      MARIADB_DATABASE: ${DB_NAME:?Add DB_NAME to .env}
+      MARIADB_USER: ${DB_USER:?Add DB_USER to .env}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Add DB_PASSWORD to .env}
+    ports:
+      - "127.0.0.1:${LOCAL_DB_PORT:-3307}:3306"
+    volumes:
+      - suntree_mariadb:/var/lib/mysql
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  app:
+    build:
+      context: ..
+      dockerfile: hostinger/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      PORT: 3000
+      IMAGE_PYTHON: python3
+      BACKUP_DUMP_CONTAINER: ""
+      BACKUP_DUMP_HOST: db
+      BACKUP_DUMP_PORT: 3306
+      BACKUP_DIR: /app/hostinger/private/backups
+      BACKUP_KEY_FILE: /app/hostinger/private/backup.key
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./private:/app/hostinger/private
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+volumes:
+  suntree_mariadb:

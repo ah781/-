@@ -1,0 +1,17 @@
+{
+  "name": "suntree-hostinger",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server/main.mjs",
+    "test": "node --test server/flow.test.mjs server/image-processing.test.mjs"
+  },
+  "dependencies": {
+    "fflate": "^0.8.3",
+    "mysql2": "^3.14.0",
+    "nodemailer": "^10.6.2"
+  }
+}

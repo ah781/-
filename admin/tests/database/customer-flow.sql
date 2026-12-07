@@ -1,0 +1,43 @@
+update public.store_settings set currency='YER';
+insert into auth.users values('10000000-0000-4000-8000-000000000001','owner@test',now(),'{}'),('10000000-0000-4000-8000-000000000002','client@test',now(),'{}'),('10000000-0000-4000-8000-000000000003','other@test',now(),'{}');
+do $$begin if exists(select from public.user_roles) then raise exception 'registration gave a role';end if;end $$;
+insert into public.user_roles(user_id,role) values('10000000-0000-4000-8000-000000000001','admin');
+insert into public.bank_accounts(id,bank_name,beneficiary,account_number) values('30000000-0000-4000-8000-000000000001','qa','qa','1234');
+insert into public.products(id,name,sku,price,cost_price,stock) values('20000000-0000-4000-8000-000000000001','qa','QA-1',125,70,3);
+insert into storage.objects(bucket_id,name) values('receipts','10000000-0000-4000-8000-000000000002/receipt.png');
+set role authenticated;
+select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000002',false);
+do $$
+declare num bigint; retry bigint;
+begin
+num:=public.customer_checkout('40000000-0000-4000-8000-000000000001','{"name":"qa","phone":"712345678","address":"qa","bank_id":"30000000-0000-4000-8000-000000000001","reference":"qa"}','[{"product_id":"20000000-0000-4000-8000-000000000001","qty":2}]','10000000-0000-4000-8000-000000000002/receipt.png');
+retry:=public.customer_checkout('40000000-0000-4000-8000-000000000001','{"name":"qa","phone":"712345678","address":"qa","bank_id":"30000000-0000-4000-8000-000000000001","reference":"qa"}','[{"product_id":"20000000-0000-4000-8000-000000000001","qty":2}]','10000000-0000-4000-8000-000000000002/receipt.png');
+if num<>retry or jsonb_array_length(public.customer_orders())<>1 or (public.customer_orders()->0->>'total')::numeric<>250 then raise exception 'retry or price failed';end if;
+end $$;
+select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000003',false);
+do $$begin if jsonb_array_length(public.customer_orders())<>0 or exists(select from public.orders) then raise exception 'order privacy failed';end if;end $$;
+reset role;
+do $$begin if (select stock from public.products where sku='QA-1')<>1 then raise exception 'stock deducted twice';end if;end $$;
+set role authenticated;
+select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000001',false);
+select public.admin_review_receipt((select id from public.orders),false,'qa rejection');
+select public.admin_order_status((select id from public.orders),'cancelled');
+select public.admin_order_status((select id from public.orders),'cancelled');
+reset role;
+do $$begin if (select stock from public.products where sku='QA-1')<>3 then raise exception 'stock restore failed';end if;end $$;
+set role anon;
+do $$begin if public.store_catalog()->'products'->0 ? 'cost_price' or has_function_privilege(current_user,'public.place_order(text,text,text,text,text,uuid,text,jsonb)','execute') then raise exception 'public grants unsafe';end if;end $$;
+reset role;
+set role authenticated;
+select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000002',false);
+do $$declare denied boolean:=false;begin
+ begin perform public.admin_employees(); exception when others then denied:=true;end;
+ if not denied then raise exception 'customer accessed employees';end if;
+ denied:=false;
+ begin perform public.customer_checkout('40000000-0000-4000-8000-000000000001','{"name":"changed"}','[]','10000000-0000-4000-8000-000000000002/receipt.png'); exception when others then denied:=true;end;
+ if not denied then raise exception 'idempotency payload mismatch accepted';end if;
+end $$;
+select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000001',false);
+select public.admin_set_staff('other@test',array['products'],true);
+reset role;
+do $$begin if not exists(select from public.staff_permissions where user_id='10000000-0000-4000-8000-000000000003' and permission='products') then raise exception 'staff permissions missing';end if;end $$;

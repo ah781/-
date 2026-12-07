@@ -1,0 +1,22 @@
+
+> dev:store
+> npm --prefix storefront run dev -- --port 3000
+
+
+> dev
+> node scripts/public-config.mjs development && vite dev --port 3000
+
+
+  VITE v8.1.7  ready in 13639 ms
+
+  ➜  Local:   http://localhost:3000/
+  ➜  Network: http://100.96.129.90:3000/
+  ➜  Network: http://172.21.0.1:3000/
+  ➜  Network: http://192.168.37.1:3000/
+  ➜  Network: http://192.168.213.1:3000/
+  ➜  Network: http://192.168.70.1:3000/
+  ➜  Network: http://192.168.227.1:3000/
+  ➜  Network: http://172.18.126.78:3000/
+١٢:١٧:١٣ م [vite] (client) [optimizer] scanning dependencies...
+١٢:١٧:١٤ م [vite] (ssr) connected.
+١٢:١٧:١٥ م [vite] (client) [optimizer] bundling dependencies...

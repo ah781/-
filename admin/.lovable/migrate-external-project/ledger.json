@@ -1,0 +1,5 @@
+[{"capability":"code","source":"archive","outcome":"migrate","status":"done","next_action":"none"},
+{"capability":"schema","source":"drizzle migration","outcome":"migrate","status":"done","next_action":"none"},
+{"capability":"records","source":"none in archive","outcome":"migrate","status":"pending","next_action":"user exports tables"},
+{"capability":"auth users","source":"none in archive","outcome":"migrate","status":"pending","next_action":"UI has no sign-in; first signup becomes admin"},
+{"capability":"storage buckets","source":"media, receipts","outcome":"migrate","status":"done","next_action":"media is private (workspace blocks public buckets)"}]

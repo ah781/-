@@ -1,0 +1,64 @@
+.receipt-page { color:var(--foreground); }
+.receipt-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:20px 0 14px; }
+.receipt-heading h2 { font-size:20px; font-weight:800; }
+.receipt-heading p { color:var(--muted-foreground); font-size:13px; margin-top:3px; }
+.receipt-heading>span { display:flex; align-items:center; gap:6px; color:var(--primary); font-size:12px; font-weight:700; white-space:nowrap; }
+.receipt-list { display:grid; gap:10px; }
+.receipt-row { width:100%; display:flex; align-items:center; gap:12px; text-align:start; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:14px; }
+.receipt-row:hover { border-color:var(--primary); }
+.receipt-row-icon { display:grid; place-items:center; width:42px; height:42px; flex:none; border-radius:12px; background:var(--accent); color:var(--primary); }
+.receipt-row-icon svg { width:21px; }
+.receipt-row-main { flex:1; min-width:0; display:grid; gap:3px; }
+.receipt-row-main strong { font-size:14px; overflow-wrap:anywhere; }
+.receipt-row-main small { color:var(--muted-foreground); font-size:12px; }
+.receipt-row-side { display:grid; justify-items:end; gap:7px; font-size:13px; }
+.receipt-status { border-radius:99px; padding:4px 9px; background:#e8f4ea; color:#176435; font-size:12px; font-weight:800; white-space:nowrap; }
+.receipt-status.pending { background:#fff4dc; color:#875600; }
+.receipt-status.rejected { background:#fce9e8; color:#a02c27; }
+.receipt-chevron { color:var(--muted-foreground); flex:none; }
+.receipt-empty { display:grid; justify-items:center; gap:8px; padding:36px 15px; background:var(--card); border:1px dashed var(--border); border-radius:16px; text-align:center; color:var(--muted-foreground); }
+.receipt-empty svg { color:var(--primary); }
+.receipt-empty strong { color:var(--foreground); }
+.receipt-empty span { font-size:13px; }
+.receipt-pagination { display:flex; justify-content:space-between; margin-top:14px; }
+.receipt-pagination button,.receipt-tools :is(button,a) { min-height:40px; padding:8px 12px; border:1px solid var(--border); border-radius:9px; background:var(--card); font-size:13px; }
+.receipt-page button:disabled,.receipt-dialog button:disabled { opacity:.45; cursor:not-allowed; }
+.receipt-dialog { position:fixed; inset:0; margin:auto; max-width:min(95vw,1000px); width:100%; max-height:90dvh; padding:0; border:0; border-radius:18px; background:var(--background); color:var(--foreground); box-shadow:0 20px 70px #0004; }
+.receipt-dialog::backdrop { background:#10291cb3; }
+.receipt-dialog-inner { padding:22px; }
+.receipt-dialog-header { display:flex; justify-content:space-between; align-items:center; gap:15px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.receipt-dialog-header h2 { font-size:21px; font-weight:850; }
+.receipt-kicker { color:var(--primary); font-size:12px; font-weight:700; }
+.receipt-dialog-header>button { display:grid; place-items:center; min-width:42px; height:42px; border-radius:50%; background:var(--muted); }
+.receipt-dialog-body { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(280px,1fr); gap:20px; padding-top:18px; }
+.receipt-image-header { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; }
+.receipt-image-header strong { display:flex; align-items:center; gap:7px; }
+.receipt-image-frame { display:flex; align-items:flex-start; justify-content:center; height:380px; max-height:50vh; overflow:auto; border:1px solid var(--border); border-radius:12px; background:#eef1ee; padding:10px; }
+.receipt-image-frame img { height:auto; object-fit:contain; }
+.receipt-image-frame p { margin:auto; text-align:center; color:#a02c27; }
+.receipt-tools { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+.receipt-tools :is(button,a) { display:inline-flex; align-items:center; gap:5px; }
+.receipt-tools svg,.receipt-review-actions svg { width:16px; height:16px; }
+.receipt-info-column { display:grid; align-content:start; gap:14px; }
+.receipt-amount { display:grid; gap:4px; padding:14px; border-radius:12px; background:var(--accent); color:var(--primary); }
+.receipt-amount span,.receipt-amount small { font-size:12px; }
+.receipt-amount strong { font-size:24px; font-weight:900; }
+.receipt-details { display:grid; gap:0; margin:0; }
+.receipt-details>div { display:flex; justify-content:space-between; gap:15px; padding:8px 0; border-bottom:1px solid var(--border); font-size:13px; }
+.receipt-details dt { color:var(--muted-foreground); }
+.receipt-details dd { margin:0; font-weight:700; text-align:end; overflow-wrap:anywhere; }
+.receipt-review { display:grid; gap:8px; }
+.receipt-review label { font-size:13px; font-weight:800; }
+.receipt-review label span { color:var(--muted-foreground); font-size:11px; font-weight:400; }
+.receipt-review textarea { width:100%; resize:vertical; min-height:70px; padding:10px; border:1px solid var(--border); border-radius:10px; background:var(--background); }
+.receipt-review-actions { display:flex; gap:8px; }
+.receipt-review-actions button { display:flex; justify-content:center; align-items:center; gap:6px; min-height:44px; border-radius:10px; padding:10px 14px; font-weight:800; }
+.receipt-approve { flex:1; background:var(--primary); color:var(--primary-foreground); }
+.receipt-reject { border:1px solid #c96760; color:#a02c27; }
+.receipt-error { padding:10px; border-radius:9px; background:#fce9e8; color:#8d2520; font-size:13px; }
+.receipt-history { font-size:13px; }
+.receipt-history summary { cursor:pointer; font-weight:700; }
+.receipt-history li { margin:7px 0; overflow-wrap:anywhere; }
+.receipt-history a { text-decoration:underline; color:var(--primary); }
+@media(max-width:700px) { .receipt-dialog { max-height:95dvh; } .receipt-dialog-inner { padding:16px; } .receipt-dialog-body { grid-template-columns:1fr; } .receipt-image-frame { height:260px; } }
+@media(max-width:380px) { .receipt-row { flex-wrap:wrap; gap:8px; } .receipt-row-side { margin-inline-start:50px; flex:1; justify-items:start; } .receipt-chevron { display:none; } }

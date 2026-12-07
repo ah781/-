@@ -1,0 +1,1 @@
+ALTER TABLE categories ADD COLUMN home_image_scale DECIMAL(4,2) NULL DEFAULT NULL

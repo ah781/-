@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795981109265,
+      "tag": "0000_suntree_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796031981207,
+      "tag": "0001_bank_account_details",
+      "breakpoints": true
+    }
+  ]
+}

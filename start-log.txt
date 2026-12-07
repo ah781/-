@@ -1,0 +1,10 @@
+
+D:\aa\suntree-complete>"hostinger\.env" ( 
+
+D:\aa\suntree-complete>ger\.env.example الى hostinger\.env وغير كلمات المرور. 
+The system cannot find the path specified.
+
+D:\aa\suntree-complete>pause
+Press any key to continue . . . 
+
+D:\aa\suntree-complete>exit /b 1 

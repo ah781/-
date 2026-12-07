@@ -1,0 +1,1 @@
+ALTER TABLE orders ADD COLUMN delivery_lat DECIMAL(10,7) NULL, ADD COLUMN delivery_lng DECIMAL(10,7) NULL;

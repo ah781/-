@@ -1,0 +1,22 @@
+
+> dev:admin
+> npm --prefix admin run dev -- --port 3001
+
+
+> dev
+> node scripts/public-config.mjs development && vite dev --port 3001
+
+
+  VITE v8.1.7  ready in 12628 ms
+
+  ➜  Local:   http://localhost:3001/
+  ➜  Network: http://100.96.129.90:3001/
+  ➜  Network: http://172.21.0.1:3001/
+  ➜  Network: http://192.168.37.1:3001/
+  ➜  Network: http://192.168.213.1:3001/
+  ➜  Network: http://192.168.70.1:3001/
+  ➜  Network: http://192.168.227.1:3001/
+  ➜  Network: http://172.18.126.78:3001/
+١٢:١٧:١٢ م [vite] (client) [optimizer] scanning dependencies...
+١٢:١٧:١٣ م [vite] (client) [optimizer] bundling dependencies...
+١٢:١٧:١٤ م [vite] (ssr) connected.
